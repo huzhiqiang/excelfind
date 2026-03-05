@@ -1,0 +1,16 @@
+{{define "homepage.html"}}
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>主页</h1>
+    <form action="/uploadpage" method="get" enctype="multipart/form-data">
+        <h3>上传页面======><input type="submit" value="跳转"></h3>
+    </form>
+    <form action="/list" method="get" enctype="multipart/form-data">
+        <h3>文件列表======><input type="submit" value="跳转"></h3>
+    </form>
+</body>
+</html>
+
+{{end}}

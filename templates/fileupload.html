@@ -1,0 +1,16 @@
+{{define "fileupload.html"}}
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>上传Excel文件</h1>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        1======><input type="file" name="file">
+        <br>
+        <br>
+        2======><input type="submit" value="提交上传">
+    </form>
+</body>
+</html>
+
+{{end}}

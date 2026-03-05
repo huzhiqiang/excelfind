@@ -1,0 +1,17 @@
+{{define "list.html"}}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>{{.Title}}</h1>
+    <ul>
+        {{range .Tables}}
+        <li><a href="/table?name={{.}}"> {{.}} </a></li>
+        {{end}}
+    </ul>
+</body>
+</html>
+{{end}}

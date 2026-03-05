@@ -1,0 +1,72 @@
+{{define "display.html"}}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Excel 数据展示</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Excel 内容 - {{.FileID}}</h1>
+    
+    <!-- 搜索框 -->
+    <form action="/display" method="GET">
+        <input type="hidden" name="file" value="{{.FileID}}">
+        <input type="text" name="search" placeholder="输入关键词搜索" value="{{.Search}}">
+        <button type="submit">搜索</button>
+    </form>
+
+    <!-- 数据表格 -->
+    <table>
+        <thead>
+            <tr>
+                {{range .Headers}}
+                <th>{{.}}</th>
+                {{end}}
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Rows}}
+            <tr>
+                {{range .}}
+                <td class="content-cell">{{.}}</td> <!-- 添加 class 便于 JS 操作 -->
+                {{end}}
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+
+    <!-- 高亮脚本 -->
+    <script>
+        // 获取后端传递的搜索关键词
+        const searchKeyword = "{{.Search}}";
+
+        // 高亮函数
+        function highlightText() {
+            if (!searchKeyword) return;
+            
+            // 转义正则特殊字符（如 *、. 等）
+            const escapedKeyword = searchKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            //console.log("========>", escapedKeyword);
+            const words = escapedKeyword.split(' '); // split the string into an array of words
+            //console.log("========>", words);
+            const regex = new RegExp(words.map(word => `(${word})`).join('|'), 'gi');
+            //const regex = new RegExp(`(${escapedKeyword})`, 'gi');
+
+            // 遍历所有单元格
+            document.querySelectorAll('.content-cell').forEach(cell => {
+                const originalText = cell.textContent;
+                const highlightedText = originalText.replace(
+                    regex,
+                    '<span class="highlight">$&</span>'
+                );
+                cell.innerHTML = highlightedText;
+            });
+        }
+
+        // 页面加载后执行高亮
+        document.addEventListener('DOMContentLoaded', highlightText);
+    </script>
+</body>
+</html>
+
+{{end}}
